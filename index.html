@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111b22" />
+    <title>Surface Shift</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport"></div>
+      <div class="hud" id="hud" hidden>
+        <div class="brand"><span class="brand-mark">S</span><span>SURFACE SHIFT<small>LEVEL 01 / THE TURN</small></span></div>
+        <div class="objective"><span class="objective-dot"></span> REACH THE AMBER BEACON</div>
+      </div>
+      <div class="crosshair" id="crosshair" hidden></div>
+      <div class="hint" id="hint" hidden>W A S D <span>MOVE</span><i></i> SPACE <span>JUMP</span><i></i> MOUSE <span>LOOK</span></div>
+      <div class="overlay" id="overlay">
+        <div class="panel" id="start-panel">
+          <div class="eyebrow"><span></span> A GRAVITY WALKING EXPERIMENT</div>
+          <h1>SURFACE<br><em>SHIFT</em></h1>
+          <p>There is more than one way forward.</p>
+          <div class="rule"></div>
+          <div class="level-row"><div><small>YOUR OBJECTIVE</small><strong>Find the amber beacon</strong></div><span>01 / 01</span></div>
+          <div class="instructions"><div><b>W A S D</b><span>Move</span></div><div><b>MOUSE</b><span>Look around</span></div><div><b>SPACE</b><span>Jump</span></div><div><b>ESC</b><span>Pause</span></div></div>
+          <p class="detail">Walk over an edge to change gravity. Jump over one and you'll fall.</p>
+          <div class="panel-actions">
+            <button id="start" class="primary">BEGIN LEVEL <span>→</span></button>
+            <button id="restart" class="restart" title="Restart level" aria-label="Restart level" hidden>↻</button>
+          </div>
+        </div>
+        <div class="panel end-panel" id="end-panel" hidden>
+          <div class="eyebrow"><span></span> LEVEL COMPLETE</div>
+          <h1>WELL<br><em>TURNED.</em></h1>
+          <p>You found your way around.</p>
+          <div class="rule"></div>
+          <div class="level-row"><div><small>THE TURN</small><strong>Beacon reached</strong></div><span>01 / 01</span></div>
+          <button id="again" class="primary">PLAY AGAIN <span>↻</span></button>
+        </div>
+        <div class="panel end-panel" id="lose-panel" hidden>
+          <div class="eyebrow"><span></span> OUT OF BOUNDS</div>
+          <h1>FALLEN<br><em>AWAY.</em></h1>
+          <p>You stepped beyond the world.</p>
+          <div class="rule"></div>
+          <div class="level-row"><div><small>THE TURN</small><strong>Try another route</strong></div><span>01 / 01</span></div>
+          <button id="retry" class="primary">TRY AGAIN <span>↻</span></button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

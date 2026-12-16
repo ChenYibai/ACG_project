@@ -1,0 +1,349 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@media (max-height: 720px) {
+    #overlay {
+        align-items: safe center;
+    }
+}
+
+.panel-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.panel-actions .primary {
+    flex: 1;
+    min-width: 0;
+}
+
+.panel-actions .restart {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+}
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #f4f6ef;
+    background: #111b22;
+    font-synthesis: none
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    overflow: hidden
+}
+
+button {
+    font: inherit;
+    cursor: pointer
+}
+
+button:focus-visible {
+    outline: 2px solid #f8c56b;
+    outline-offset: 4px
+}
+
+#app,
+#viewport {
+    position: fixed;
+    inset: 0
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%
+}
+
+.hud {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 28px 34px;
+    pointer-events: none
+}
+
+.hud[hidden],
+.crosshair[hidden],
+.hint[hidden],
+[hidden] {
+    display: none !important
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-shadow: 0 1px 8px #172a2d
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    border: 1px solid #e9f0df;
+    font-size: 18px
+}
+
+.brand small {
+    display: block;
+    color: #c4d4cd;
+    font: 600 9px 'DM Sans', sans-serif;
+    letter-spacing: 1.4px;
+    margin-top: 4px
+}
+
+.objective {
+    display: inline-block;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 14px;
+    background: #172a2cb8;
+    border: 1px solid #ffffff30;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700
+}
+
+.objective-dot,
+.eyebrow span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #f4bc5c;
+    border-radius: 50%;
+    margin-right: 8px
+}
+
+.restart {
+    pointer-events: auto;
+    background: #172a2cb8;
+    border: 1px solid #ffffff50;
+    color: white;
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    line-height: 1
+}
+
+.crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 4px #0008
+}
+
+.hint {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: #fff;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-shadow: 0 1px 5px #17302d
+}
+
+.hint span {
+    color: #d1dfd7;
+    font-weight: 400;
+    margin-left: 4px
+}
+
+.hint i {
+    display: inline-block;
+    height: 12px;
+    border-left: 1px solid #ffffff80;
+    margin: 0 12px;
+    vertical-align: middle
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, rgba(12, 23, 26, .96) 0%, rgba(12, 23, 26, .9) 35%, rgba(12, 23, 26, .18) 100%);
+    padding: 45px 9%;
+    overflow: auto
+}
+
+.panel {
+    width: min(440px, 100%)
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #d7e5dc
+}
+
+.eyebrow span {
+    vertical-align: 1px
+}
+
+h1 {
+    font: 700 clamp(54px, 7vw, 86px)/.88 'Space Grotesk', sans-serif;
+    letter-spacing: 0;
+    margin: 32px 0 24px
+}
+
+h1 em {
+    font-style: normal;
+    color: #f1bd65
+}
+
+.panel p {
+    color: #d3dfd7;
+    font-size: 16px;
+    margin: 0
+}
+
+.rule {
+    height: 1px;
+    background: #ffffff35;
+    margin: 32px 0 23px
+}
+
+.level-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: end
+}
+
+.level-row small {
+    display: block;
+    color: #a6bdb1;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 7px
+}
+
+.level-row strong {
+    font: 500 19px 'Space Grotesk', sans-serif
+}
+
+.level-row>span {
+    font-size: 11px;
+    color: #a8bbb0
+}
+
+.instructions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 31px
+}
+
+.instructions div {
+    border-left: 1px solid #709080;
+    padding-left: 10px
+}
+
+.instructions b,
+.instructions span {
+    display: block;
+    font-size: 10px
+}
+
+.instructions b {
+    color: #f2f5eb;
+    letter-spacing: .6px
+}
+
+.instructions span {
+    color: #a8bbb0;
+    margin-top: 6px
+}
+
+.panel .detail {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #aebfb5;
+    margin: 25px 0
+}
+
+.primary {
+    border: 0;
+    background: #f0bd68;
+    color: #17272a;
+    width: 100%;
+    height: 54px;
+    padding: 0 18px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    font-weight: 700
+}
+
+.primary span {
+    float: right;
+    font-size: 20px;
+    line-height: 12px
+}
+
+.primary:hover {
+    background: #ffd388
+}
+
+.end-panel .primary {
+    margin-top: 36px
+}
+
+@media(max-width:600px) {
+    .overlay {
+        padding: 28px;
+        background: rgba(12, 23, 26, .88)
+    }
+
+    h1 {
+        font-size: 56px;
+        margin: 24px 0 18px
+    }
+
+    .hud {
+        padding: 18px
+    }
+
+    .objective {
+        position: absolute;
+        top: 70px;
+        left: 18px
+    }
+
+    .hint {
+        font-size: 9px;
+        bottom: 16px
+    }
+
+    .hint i {
+        margin: 0 5px
+    }
+
+    .instructions {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 16px
+    }
+
+    .rule {
+        margin: 24px 0 18px
+    }
+}
