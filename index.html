@@ -9,41 +9,159 @@
   <body>
     <div id="app">
       <div id="viewport"></div>
+
       <div class="hud" id="hud" hidden>
-        <div class="brand"><span class="brand-mark">S</span><span>SURFACE SHIFT<small>LEVEL 01 / THE TURN</small></span></div>
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <span>SURFACE SHIFT<small id="hud-level">LEVEL 01 / 04 · THE TURN</small></span>
+        </div>
         <div class="objective"><span class="objective-dot"></span> REACH THE AMBER BEACON</div>
+        <div class="hud-timer" id="hud-timer" aria-label="Level time">00:00</div>
       </div>
+
       <div class="crosshair" id="crosshair" hidden></div>
-      <div class="hint" id="hint" hidden>W A S D <span>MOVE</span><i></i> SPACE <span>JUMP</span><i></i> MOUSE <span>LOOK</span></div>
+      <div class="hint" id="hint" hidden>
+        W A S D <span>MOVE</span><i></i> SPACE <span>JUMP</span><i></i> MOUSE <span>LOOK</span><i></i> ESC <span>PAUSE</span>
+      </div>
+
+      <div class="level-banner" id="level-banner" hidden>
+        <span class="level-banner-index" id="level-banner-index">01 / 04</span>
+        <strong id="level-banner-name">THE TURN</strong>
+        <span id="level-banner-hint">Shared tops carry you across. Only the exposed edge turns gravity.</span>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
       <div class="overlay" id="overlay">
-        <div class="panel" id="start-panel">
+        <div class="panel loading-panel" id="loading-panel">
+          <div class="eyebrow"><span></span> PREPARING THE SURFACE</div>
+          <h2 class="loading-title">Loading light, rig and sound.</h2>
+          <p class="panel-lead">A real HDR environment, a skinned character, and a procedural sound system are being prepared.</p>
+          <div class="loading-track"><div class="loading-bar" id="loading-bar"></div></div>
+          <p class="loading-status" id="loading-status">HDR environment · skinned character</p>
+        </div>
+
+        <div class="panel" id="start-panel" hidden>
           <div class="eyebrow"><span></span> A GRAVITY WALKING EXPERIMENT</div>
-          <h1>SURFACE<br><em>SHIFT</em></h1>
+          <h1>SURFACE<br /><em>SHIFT</em></h1>
           <p>There is more than one way forward.</p>
           <div class="rule"></div>
-          <div class="level-row"><div><small>YOUR OBJECTIVE</small><strong>Find the amber beacon</strong></div><span>01 / 01</span></div>
-          <div class="instructions"><div><b>W A S D</b><span>Move</span></div><div><b>MOUSE</b><span>Look around</span></div><div><b>SPACE</b><span>Jump</span></div><div><b>ESC</b><span>Pause</span></div></div>
-          <p class="detail">Walk over an edge to change gravity. Jump over one and you'll fall.</p>
+          <div class="level-row">
+            <div><small>CURRENT LEVEL</small><strong id="start-level-name">THE TURN</strong></div>
+            <span id="start-level-index">01 / 04</span>
+          </div>
+          <p class="detail" id="start-level-summary">Walk the connected slabs, then let the last edge turn gravity.</p>
+          <div class="instructions">
+            <div><b>W A S D</b><span>Move</span></div>
+            <div><b>MOUSE</b><span>Look around</span></div>
+            <div><b>SPACE</b><span>Jump</span></div>
+            <div><b>ESC</b><span>Pause</span></div>
+          </div>
+          <p class="detail">Walking over a shared seam keeps gravity. Walking over an exposed edge turns it. Jump over an edge and gravity stays where it was.</p>
           <div class="panel-actions">
             <button id="start" class="primary">BEGIN LEVEL <span>→</span></button>
-            <button id="restart" class="restart" title="Restart level" aria-label="Restart level" hidden>↻</button>
+          </div>
+          <div class="secondary-actions">
+            <button id="open-levels" class="ghost">LEVEL SELECT</button>
+            <button id="open-settings" class="ghost">SETTINGS</button>
           </div>
         </div>
-        <div class="panel end-panel" id="end-panel" hidden>
-          <div class="eyebrow"><span></span> LEVEL COMPLETE</div>
-          <h1>WELL<br><em>TURNED.</em></h1>
-          <p>You found your way around.</p>
-          <div class="rule"></div>
-          <div class="level-row"><div><small>THE TURN</small><strong>Beacon reached</strong></div><span>01 / 01</span></div>
-          <button id="again" class="primary">PLAY AGAIN <span>↻</span></button>
+
+        <div class="panel level-panel" id="level-panel" hidden>
+          <div class="eyebrow"><span></span> LEVEL SELECT</div>
+          <h2>Choose a turn.</h2>
+          <p class="panel-lead">Four routes, each adding one more idea. Completing a level unlocks the next.</p>
+          <div class="level-grid" id="level-grid"></div>
+          <div class="panel-actions">
+            <button id="levels-back" class="ghost">BACK</button>
+          </div>
         </div>
+
+        <div class="panel" id="pause-panel" hidden>
+          <div class="eyebrow"><span></span> PAUSED</div>
+          <h1 class="pause-title">HOLD<br /><em>STILL.</em></h1>
+          <p>Take a breath. The surface will wait.</p>
+          <div class="rule"></div>
+          <div class="level-row">
+            <div><small>YOU ARE ON</small><strong id="pause-level-name">The Turn</strong></div>
+            <span id="pause-level-index">01 / 04</span>
+          </div>
+          <div class="panel-actions">
+            <button id="resume" class="primary">RESUME LEVEL <span>→</span></button>
+          </div>
+          <div class="secondary-actions">
+            <button id="pause-restart" class="ghost">RESTART LEVEL</button>
+            <button id="pause-levels" class="ghost">LEVEL SELECT</button>
+            <button id="pause-settings" class="ghost">SETTINGS</button>
+          </div>
+        </div>
+
+        <div class="panel settings-panel" id="settings-panel" hidden>
+          <div class="eyebrow"><span></span> SETTINGS</div>
+          <h2>Listen &amp; see.</h2>
+          <p class="panel-lead">Audio and rendering choices are saved with your progress.</p>
+          <div class="settings-group">
+            <div class="setting-row">
+              <label for="volume">Master volume</label>
+              <div class="range-row">
+                <input id="volume" type="range" min="0" max="100" step="1" value="80" />
+                <span id="volume-value">80%</span>
+              </div>
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="mute">Mute all audio</label>
+              <input id="mute" type="checkbox" />
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="hdr-toggle">HDR environment</label>
+              <input id="hdr-toggle" type="checkbox" />
+            </div>
+            <div class="setting-row toggle-row">
+              <label for="skeleton-toggle">Show skeleton</label>
+              <input id="skeleton-toggle" type="checkbox" />
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="settings-actions">
+            <button id="clear-progress" class="ghost danger">CLEAR PROGRESS</button>
+            <button id="settings-back" class="primary">BACK <span>←</span></button>
+          </div>
+          <p class="detail" id="save-status">Progress and settings save automatically in this browser.</p>
+        </div>
+
+        <div class="panel end-panel" id="win-panel" hidden>
+          <div class="eyebrow"><span></span> LEVEL COMPLETE</div>
+          <h1>WELL<br /><em>TURNED.</em></h1>
+          <p id="win-copy">You found your way around.</p>
+          <div class="rule"></div>
+          <div class="level-row">
+            <div><small id="win-level-name">THE TURN</small><strong>Beacon reached</strong></div>
+            <span id="win-level-count">01 / 04</span>
+          </div>
+          <div class="result-stats">
+            <span>TIME <b id="win-time">00:00</b></span>
+            <span>BEST <b id="win-best">00:00</b></span>
+          </div>
+          <button id="next-level" class="primary">NEXT LEVEL <span>→</span></button>
+          <div class="secondary-actions">
+            <button id="replay" class="ghost">REPLAY</button>
+            <button id="win-levels" class="ghost">LEVEL SELECT</button>
+          </div>
+        </div>
+
         <div class="panel end-panel" id="lose-panel" hidden>
           <div class="eyebrow"><span></span> OUT OF BOUNDS</div>
-          <h1>FALLEN<br><em>AWAY.</em></h1>
-          <p>You stepped beyond the world.</p>
+          <h1>FALLEN<br /><em>AWAY.</em></h1>
+          <p>Gravity kept going without you.</p>
           <div class="rule"></div>
-          <div class="level-row"><div><small>THE TURN</small><strong>Try another route</strong></div><span>01 / 01</span></div>
+          <div class="level-row">
+            <div><small id="lose-level-name">THE TURN</small><strong>Try another route</strong></div>
+            <span id="lose-level-count">01 / 04</span>
+          </div>
           <button id="retry" class="primary">TRY AGAIN <span>↻</span></button>
+          <div class="secondary-actions">
+            <button id="lose-levels" class="ghost">LEVEL SELECT</button>
+          </div>
         </div>
       </div>
     </div>
