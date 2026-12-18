@@ -1,5 +1,5 @@
 // Shared gameplay constants. Distances are in world units.
-export const CUBE_SIZE = 4;
+export const CUBE_SIZE = 2;
 export const HALF = CUBE_SIZE / 2;
 export const WORLD_MARGIN = 8;
 
@@ -14,7 +14,7 @@ export const FACE_NORMALS = Object.freeze({
 
 export const MOVE_SPEED = 3.2;
 export const GRAVITY = 15;
-export const JUMP_SPEED = 5.8;
+export const JUMP_SPEED = 8.4;
 export const TURN_DURATION = 0.42;
 export const TURN_OVERSHOOT_LIMIT = 0.1;
 

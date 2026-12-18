@@ -312,7 +312,6 @@ export class UI {
     document.querySelector('#level-banner-index').textContent =
       `${String(index + 1).padStart(2, '0')} / ${String(LEVELS.length).padStart(2, '0')}`;
     document.querySelector('#level-banner-name').textContent = level.name;
-    document.querySelector('#level-banner-hint').textContent = level.hint;
     this.levelBanner.hidden = false;
     if (this.bannerTimer) clearTimeout(this.bannerTimer);
     this.bannerTimer = setTimeout(() => {

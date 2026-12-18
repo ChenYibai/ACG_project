@@ -82,11 +82,10 @@ claim that they have been awarded.
   win and lose panels; level cards with locks, completion and best times; a
   level timer; in-game level banner; toast feedback; a two-click clear-progress
   confirmation; keyboard focus management.
-- **Increasing difficulty (3):** four ordered levels — The Turn, The Gap,
-  Concave, Under — introducing connected tops and an outer gravity turn, then
-  two one-unit jumps, then a concave wall turn, then a two-cube tower ending on
-  an underside target. Each level is route-tested through the real player
-  physics, not only validated as data.
+- **Increasing difficulty (3):** four ordered levels — The Turn, Concave, Under,
+  High / Low — with longer routes, flipped tower geometry, and a required
+  gravity-directed high-to-low jump. Each level is route-tested through the
+  real player physics, not only validated as data.
 - **Save and load (3):** versioned browser-storage record (`version: 1`) with
   unlocked levels, completion flags, best times, last level and settings.
   Loading validates and repairs corrupt/partial records; a wrong version resets
@@ -102,13 +101,13 @@ claim that they have been awarded.
 
 | # | Name | New idea | Layout (grid units) | Spawn | Beacon |
 | --- | --- | --- | --- | --- | --- |
-| 1 | THE TURN | Shared tops + exposed edge | `[0,0,0] [0,0,-1] [1,0,-1]` | cube 0 `+y` | cube 2 `-z` |
-| 2 | THE GAP | Two one-unit jumps | `[0,0,0] [1.25,0,0] [1.25,0,-1] [2.5,0,-1]` | cube 0 `+y` | cube 3 `+x` |
-| 3 | CONCAVE | Jump + concave wall turn | `[0,0,0] [1.25,0,0] [2.25,1,0]` | cube 0 `+y` | cube 2 `-x` |
-| 4 | UNDER | Two-cube tower + underside | `[0,0,0] [0,1,0]` | cube 1 `+y` | cube 0 `-y` |
+| 1 | THE TURN | Longer approach, jump and exposed edge | `[0,0,0] [0,0,-1] [0,0,-2] [2,0,-2] [2,0,-3] [3,0,-3]` | cube 0 `+y` | cube 5 `-z` |
+| 2 | CONCAVE | Two jumps, climb and concave wall turn | `[0,0,0] [0,0,-1] [0,0,-2] [2,0,-2] [3,1,-2] [3,2,-2] [5,2,-2]` | cube 0 `+y` | cube 6 `-x` |
+| 3 | UNDER | Flipped tower climb and upper return | `[0,0,0] [0,-3,6] [1,-3,6] [1,-3,4] [1,-3,3] [0,-1,2] [0,0,2]` | cube 1 `+y` | cube 0 `+y` |
+| 4 | HIGH / LOW | High-to-low jump route | `[0,1,0] [0,1,3] [4,1,4] [4,0,4] [4,-1,4] [4,-1,6] [6,-1,6] [6,-1,8]` | cube 0 `+y` | cube 7 `-y` |
 
-Cube centres are the grid coordinates multiplied by 4. Fractional coordinates
-are intentional: `1.25` produces a one-unit jump gap. Level validation rejects
+Cube centres are the grid coordinates multiplied by 2. Adjacent grid steps
+touch, while a two-step separation produces a two-unit jump gap. Level validation rejects
 overlapping cubes and hidden spawn/beacon faces. The four levels collectively
 exercise all six gravity faces.
 

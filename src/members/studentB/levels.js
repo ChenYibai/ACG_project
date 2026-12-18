@@ -6,49 +6,45 @@ import { faceIsExposed, faceLocation, normalFromFace } from '../../core/faces.js
  * Ordered level set (member B, increasing difficulty).
  *
  * Layout entries are cube centres in grid units; the world builder multiplies
- * them by CUBE_SIZE. Fractional coordinates are intentional: a 1.25 step is a
- * one-unit gap that the player must jump.
+ * them by CUBE_SIZE. Adjacent grid steps touch, while a two-step separation
+ * leaves a two-unit gap that the player must jump.
  */
 export const LEVELS = Object.freeze([
   {
     id: 'the-turn',
     name: 'THE TURN',
     difficulty: 'INTRO',
-    summary: 'Walk the connected slabs, then let the last edge turn gravity.',
-    hint: 'Shared tops carry you across. Only the exposed edge turns gravity.',
-    layout: [[0, 0, 0], [0, 0, -1], [1, 0, -1]],
+    summary: 'Thread through the longer slab run, jump the broken corner, then turn gravity.',
+    layout: [[0, 0, 0], [0, 0, -1], [0, 0, -2], [2, 0, -2], [2, 0, -3], [3, 0, -3]],
     spawn: { cube: 0, face: '+y' },
-    beacon: { cube: 2, face: '-z' },
-  },
-  {
-    id: 'the-gap',
-    name: 'THE GAP',
-    difficulty: 'JUMP',
-    summary: 'Two open seams interrupt the route. Jump both.',
-    hint: 'Hold forward and press SPACE to clear each gap.',
-    layout: [[0, 0, 0], [1.25, 0, 0], [1.25, 0, -1], [2.5, 0, -1]],
-    spawn: { cube: 0, face: '+y' },
-    beacon: { cube: 3, face: '+x' },
+    beacon: { cube: 5, face: '-z' },
   },
   {
     id: 'concave',
     name: 'CONCAVE',
     difficulty: 'INNER EDGE',
-    summary: 'Jump the gap, then walk into a tall wall and let it become the floor.',
-    hint: 'Walk into the tall wall; gravity will rotate onto it.',
-    layout: [[0, 0, 0], [1.25, 0, 0], [2.25, 1, 0]],
+    summary: 'Cross two gaps, climb the inner wall, then circle the concave section.',
+    layout: [[0, 0, 0], [0, 0, -1], [0, 0, -2], [2, 0, -2], [3, 1, -2], [3, 2, -2], [5, 2, -2]],
     spawn: { cube: 0, face: '+y' },
-    beacon: { cube: 2, face: '-x' },
+    beacon: { cube: 6, face: '-x' },
   },
   {
     id: 'under',
     name: 'UNDER',
     difficulty: 'UNDERSIDE',
-    summary: 'Go around a tower and finish on the bottom of its foundation.',
-    hint: 'Take the side of the tower all the way around to the underside.',
-    layout: [[0, 0, 0], [0, 1, 0]],
+    summary: 'Cross the broken tower route, then jump back to the foundation underside.',
+    layout: [[0, 0, 0], [0, -3, 6], [1, -3, 6], [1, -3, 4], [1, -3, 3], [0, -1, 2], [0, 0, 2]],
     spawn: { cube: 1, face: '+y' },
-    beacon: { cube: 0, face: '-y' },
+    beacon: { cube: 0, face: '+y' },
+  },
+  {
+    id: 'high-low',
+    name: 'HIGH / LOW',
+    difficulty: 'ADVANCED',
+    summary: 'Reach the upper gate, change gravity at its edge, then cross the high-to-low break.',
+    layout: [[0, 1, 0], [0, 1, 3], [4, 1, 4], [4, 0, 4], [4, -1, 4], [4, -1, 6], [6, -1, 6], [6, -1, 8]],
+    spawn: { cube: 0, face: '+y' },
+    beacon: { cube: 7, face: '-y' },
   },
 ]);
 
