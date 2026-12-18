@@ -53,7 +53,7 @@ test('the collider carries real radius and height on every gravity face', () => 
 test('falling onto a cube reports one ground contact and stops on its top', () => {
   const ground = cube(0, 0, 0);
   const result = sweepPlayer(new THREE.Vector3(0, 3, 0), UP, new THREE.Vector3(0, -2, 0), [ground]);
-  close(result.position.y, 2);
+  close(result.position.y, 1);
   assert.equal(result.contacts.length, 1);
   assert.equal(groundContacts(result.contacts, UP).length, 1);
   assert.equal(result.contacts[0].faceNormal.x, 0);
@@ -62,9 +62,9 @@ test('falling onto a cube reports one ground contact and stops on its top', () =
 });
 
 test('landing on a two-cube seam reports both contacts', () => {
-  const cubes = [cube(0, 0, 0), cube(4, 0, 0)];
-  const result = sweepPlayer(new THREE.Vector3(2, 3, 0), UP, new THREE.Vector3(0, -2, 0), cubes);
-  close(result.position.y, 2);
+  const cubes = [cube(0, 0, 0), cube(2, 0, 0)];
+  const result = sweepPlayer(new THREE.Vector3(1, 2, 0), UP, new THREE.Vector3(0, -2, 0), cubes);
+  close(result.position.y, 1);
   assert.equal(result.contacts.length, 2);
   assert.equal(groundContacts(result.contacts, UP).length, 2);
   assert.ok(findSupport(result.position, UP, cubes));
@@ -72,14 +72,14 @@ test('landing on a two-cube seam reports both contacts', () => {
 
 test('a wall stops the body by its radius, then a tangent move slides', () => {
   const ground = cube(0, 0, 0);
-  const wall = cube(4, 4, 0);
+  const wall = cube(2, 2, 0);
   const first = sweepPlayer(
-    new THREE.Vector3(1, 2, 0),
+    new THREE.Vector3(0.5, 1, 0),
     UP,
     new THREE.Vector3(1, 0, 0),
     [ground, wall],
   );
-  close(first.position.x, 2 - PLAYER_RADIUS);
+  close(first.position.x, 1 - PLAYER_RADIUS);
   assert.equal(first.contacts.length, 1);
   assert.equal(wallContacts(first.contacts, UP).length, 1);
   assert.equal(first.contacts[0].faceNormal.x, -1);
@@ -95,14 +95,14 @@ test('a wall stops the body by its radius, then a tangent move slides', () => {
 });
 
 test('a ceiling contact is distinct from a ground contact', () => {
-  const ceiling = cube(0, 12, 0);
+  const ceiling = cube(0, 6, 0);
   const result = sweepPlayer(
-    new THREE.Vector3(0, 8, 0),
+    new THREE.Vector3(0, 3, 0),
     UP,
     new THREE.Vector3(0, 1, 0),
     [ceiling],
   );
-  close(result.position.y, 8.05);
+  close(result.position.y, 3.05);
   assert.equal(result.contacts.length, 1);
   assert.equal(ceilingContacts(result.contacts, UP).length, 1);
   assert.equal(groundContacts(result.contacts, UP).length, 0);
@@ -111,12 +111,12 @@ test('a ceiling contact is distinct from a ground contact', () => {
 
 test('support transfers between stacked coplanar side faces', () => {
   const lower = cube(0, 0, 0);
-  const upper = cube(0, 4, 0);
+  const upper = cube(0, 2, 0);
   const side = new THREE.Vector3(1, 0, 0);
-  assert.equal(findSupport(new THREE.Vector3(2, 3, 0), side, [lower, upper]).cube, upper);
-  assert.equal(findSupport(new THREE.Vector3(2, 1, 0), side, [lower, upper]).cube, lower);
+  assert.equal(findSupport(new THREE.Vector3(1, 2, 0), side, [lower, upper]).cube, upper);
+  assert.equal(findSupport(new THREE.Vector3(1, 0, 0), side, [lower, upper]).cube, lower);
   assert.equal(
-    findSupport(new THREE.Vector3(2, 2, 0), side, [lower, upper], upper).cube,
+    findSupport(new THREE.Vector3(1, 1, 0), side, [lower, upper], upper).cube,
     upper,
   );
 });
@@ -142,7 +142,7 @@ test('all six faces support the player and report the correct edge exit', () => 
 
 test('a neighbour hides its shared face while other faces remain exposed', () => {
   const block = cube(0, 0, 0);
-  const neighbour = cube(4, 0, 0);
+  const neighbour = cube(2, 0, 0);
   assert.equal(faceIsExposed(block, new THREE.Vector3(1, 0, 0), [block, neighbour]), false);
   assert.equal(faceIsExposed(block, new THREE.Vector3(0, 1, 0), [block, neighbour]), true);
 });
